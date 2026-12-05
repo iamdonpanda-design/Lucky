@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100c20">
+<title>Room 8042 Game Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100c20;color:white;font-family:Arial,sans-serif;padding:18px}
+header{background:#25183e;padding:18px;border-radius:15px;text-align:center}
+h1{color:#ffd166}
+.balance{background:#392653;padding:15px;border-radius:12px;margin:15px 0;text-align:center;color:#ffe08a}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{background:#7545ad;color:white;border:0;border-radius:10px;padding:14px;font-size:15px;cursor:pointer}
+button:active{opacity:.7}
+.game{background:#25183e;padding:18px;border-radius:13px;text-align:center}
+#result{background:#392653;padding:20px;margin-top:15px;border-radius:12px;text-align:center;min-height:70px}
+.chat{background:#25183e;padding:15px;margin-top:18px;border-radius:12px}
+input{width:70%;padding:12px;border-radius:8px;border:0}
+@media(max-width:360px){body{padding:10px}.games{gap:8px}.game{padding:12px}input{width:62%}}
+</style>
+</head>
+<body>
+<header>
+<h1>ROOM #8042</h1>
+<p>Welcome to Game Room</p>
+</header>
+<div class="balance">
+<h2>🪙 Coins: <span id="coins">5000</span></h2>
+<button type="button" onclick="addCoins()">+1000 Demo Coins</button>
+</div>
+<h2>🎮 Mini Games</h2>
+<div class="games">
+<div class="game"><h3>🎡 Greedy Wheel</h3><button type="button" onclick="play('Greedy Wheel')">Play</button></div>
+<div class="game"><h3>🎰 Lucky 777</h3><button type="button" onclick="play('Lucky 777')">Play</button></div>
+<div class="game"><h3>🎲 Ludo Party</h3><button type="button" onclick="play('Ludo Party')">Play</button></div>
+<div class="game"><h3>🎁 Gift Wheel</h3><button type="button" onclick="play('Gift Wheel')">Play</button></div>
+</div>
+<div id="result" aria-live="polite">Select a game to start!</div>
+<div class="chat">
+<h3>💬 Room Chat</h3>
+<div id="messages" aria-live="polite">Welcome to Room 8042!</div>
+<br>
+<input id="message" placeholder="Write message..." aria-label="Write a chat message">
+<button type="button" onclick="sendMessage()">Send</button>
+</div>
+<script>
+let coins=5000;
+function updateCoins(){document.getElementById('coins').innerText=coins.toLocaleString()}
+function addCoins(){coins+=1000;updateCoins();document.getElementById('result').innerText='1000 demo coins added!'}
+function play(game){const rewards=[50,100,150,200,300];const reward=rewards[Math.floor(Math.random()*rewards.length)];coins+=reward;updateCoins();document.getElementById('result').innerHTML='<h2>'+escapeHTML(game)+'</h2>🎉 You earned '+reward+' demo coins!'}
+function sendMessage(){const input=document.getElementById('message');const text=input.value.trim();if(!text)return;const messages=document.getElementById('messages');const line=document.createElement('p');line.textContent='👤 You: '+text;messages.appendChild(line);input.value='';input.focus()}
+function escapeHTML(text){return text.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+document.getElementById('message').addEventListener('keydown',function(event){if(event.key==='Enter')sendMessage()});
+</script>
+</body>
+</html>
